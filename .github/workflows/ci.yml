@@ -1,0 +1,19 @@
+name: Brew Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  brew:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install and test mac-tune formula
+        run: |
+          brew tap-new --no-git local/mactune
+          cp Formula/mac-tune.rb "$(brew --repository local/mactune)/Formula/mac-tune.rb"
+          brew style local/mactune/mac-tune || true
+          brew install --build-from-source local/mactune/mac-tune
+          brew test local/mactune/mac-tune
+          mac-tune --version
+          mac-tune doctor --json
