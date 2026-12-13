@@ -12,7 +12,7 @@ jobs:
         run: |
           brew tap-new --no-git local/mactune
           cp Formula/mac-tune.rb "$(brew --repository local/mactune)/Formula/mac-tune.rb"
-          brew style local/mactune/mac-tune || true
+          brew style local/mactune/mac-tune
           brew install --build-from-source local/mactune/mac-tune
           brew test local/mactune/mac-tune
           mac-tune --version

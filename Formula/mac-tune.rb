@@ -1,5 +1,3 @@
-# Template for rodrigomcps/homebrew-tap Formula/mac-tune.rb.
-# The release job replaces 2.0.0 and 016a976aca50b367155556b6d6a8cc5ce8f42c9e5ea5f071e13dc829295271f1 (sha256 of the v2.0.0 source tarball).
 class MacTune < Formula
   desc "Read-only Mac forensics: what filled System Data and what drains your battery"
   homepage "https://github.com/rodrigomcps/mac-tune"
